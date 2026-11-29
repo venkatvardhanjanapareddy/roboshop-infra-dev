@@ -261,15 +261,15 @@ resource "aws_vpc_security_group_ingress_rule" "frontend_vpn" {
 ## frontend-alb
 resource "aws_vpc_security_group_ingress_rule" "frontend_alb_public_http" {
   security_group_id = local.frontend_alb_sg_id
-  cidr_ipv4 = ["0.0.0.0/0"]
+  cidr_ipv4 = "0.0.0.0/0"
   from_port   = 80
   ip_protocol = "tcp"
   to_port     = 80
 }
 
-resource "aws_vpc_security_group_ingress_rule" "frontend_alb_public_http" {
+resource "aws_vpc_security_group_ingress_rule" "frontend_alb_public_https" {
   security_group_id = local.frontend_alb_sg_id
-  cidr_ipv4 = ["0.0.0.0/0"]
+  cidr_ipv4 = "0.0.0.0/0"
   from_port   = 443
   ip_protocol = "tcp"
   to_port     = 443
