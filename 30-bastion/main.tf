@@ -13,8 +13,8 @@ resource "aws_instance" "example" {
     user_data_replace_on_change = true
 
   root_block_device {
-    volume_size = 50
     volume_type = "gp3"
+    volume_size = 50
     tags = local.common_tags
   }
 
