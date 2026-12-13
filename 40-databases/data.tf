@@ -22,3 +22,10 @@ data "aws_ssm_parameter" "database_subnet_ids" {
 data "aws_ssm_parameter" "redis_sg_id" {
   name = "/${var.project}/${var.environment}/redis_sg_id"
 }
+
+data "aws_ssm_parameter" "mysql_sg_id" {
+  name = "/${var.project}/${var.environment}/mysql_sg_id"
+}
+
+# aws account id
+data "aws_caller_identity" "current" {}
