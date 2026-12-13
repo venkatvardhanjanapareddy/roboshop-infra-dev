@@ -9,3 +9,10 @@ variable "environment" {
 variable "instance" {
   default = "t3.micro"
 }
+
+variable "zone_id" {
+  default = "Z07166913431ZYKE9ODG1"
+}
+variable "domain_name" {
+  default = "vardhandaws.online"
+}
