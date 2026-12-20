@@ -2,7 +2,7 @@
 
 component=$1
 environment=$2
-app_version=$3
+# app_version=$3
 
 
 dnf install ansible -y
@@ -10,4 +10,4 @@ cd /home/ec2-user
 git clone https://github.com/venkatvardhanjanapareddy/ansible-roboshop-v3.git
 cd ansible-roboshop-v3
 git pull
-ansible-playbook -e component=$component -e env=$environment app_version=$app_version main.yaml
+ansible-playbook -e component=$component -e env=$environment main.yaml

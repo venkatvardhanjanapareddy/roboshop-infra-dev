@@ -35,8 +35,8 @@ resource "terraform_data" "catalogue" {
         "chmod +x /tmp/bootstrap.sh",
         "sudo sh /tmp/bootstrap.sh catalogue ${var.environment}"
      ]
-    
   }
+  
 }
 
 # resource "aws_ec2_instance_state" "catalogue" {
