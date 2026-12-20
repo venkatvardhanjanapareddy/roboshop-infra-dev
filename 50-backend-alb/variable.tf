@@ -8,7 +8,7 @@ variable "environment" {
 
 variable "backend_alb_tags" {
   type = list
-  default = ""
+  default = {}
 }
 
 variable "zone_id" {
