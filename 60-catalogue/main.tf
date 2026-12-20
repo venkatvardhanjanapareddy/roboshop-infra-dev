@@ -81,12 +81,13 @@ resource "aws_launch_template" "catalogue" {
 
   tag_specifications {
     resource_type = "volume"
-  }
+
     tags = merge(
     local.common_tags,
     {
       Name = "${local.common_name}-catalogue"
     }
     )
+  }
 
 }
