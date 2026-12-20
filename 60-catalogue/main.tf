@@ -3,7 +3,37 @@ resource "aws_instance" "catalogue" {
   instance_type = var.instance
   vpc_security_group_ids = [ local.catalogue_sg_id ]
 
-  tags = {
+  tags = merge(
+    local.common_tags,
+    {
+        Name = "${local.common_name}-catalogue"
+    }
+  )
+}
+
+resource "terraform_data" "catalogue" {
+  
+  triggers_replace = [ 
+    aws_instance.catalogue.d
+  ]
+
+  connection {
+    user = "ec2-user"
+    password = "DevOps321"
+    type = "ssh"
+    host = aws_instance.catalogue.private_ip
+  }
+
+  provisioner "file" {
+    source = "${path.module}/bootstrap.sh"
+    destination = "/tmp/bootstrap.sh"
+  }
+
+  provisioner "remote-exec" {
+    inline = [ 
+        "chmod +x /tmp/bootstrap.sh",
+        "sudo sh /tmp/bootsrap.sh catalogue ${var.environment} ${var.app_version}"
+     ]
     
   }
 }

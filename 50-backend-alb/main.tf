@@ -16,7 +16,7 @@ resource "aws_lb" "backend" {
   )
 }
 
-resource "aws_lb_listener" "backend" {
+resource "aws_lb_listener" "backend_alb" {
   load_balancer_arn = aws_lb.backend.arn
   port              = "80"
   protocol          = "HTTP"
