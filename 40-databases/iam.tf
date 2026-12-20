@@ -57,7 +57,7 @@ resource "aws_iam_instance_profile" "mysql" {
   role = aws_iam_role.mysql.name
 }
 
-
+# 1. create iam role
 resource "aws_iam_role" "rabbitmq" {
   name = "${var.project}-${var.environment}-rabbitmq"
 
